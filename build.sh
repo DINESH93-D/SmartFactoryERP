@@ -4,3 +4,5 @@ pip install -r requirements.txt
 python manage.py collectstatic --noinput
 python manage.py migrate
 python manage.py bootstrap_admin
+
+python manage.py setup_roles
