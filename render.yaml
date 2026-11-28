@@ -3,6 +3,7 @@ databases:
     plan: free
     databaseName: smartfactoryerp
     user: smartfactoryerp
+    region: singapore
 
 services:
   - type: web
