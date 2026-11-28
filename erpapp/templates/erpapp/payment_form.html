@@ -1,0 +1,29 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Record Payment{% endblock %}
+{% block page_title %}Record Payment{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px">
+<div style="margin-bottom:20px;padding:16px;background:#f8fafc;border-radius:8px;font-size:14px">
+<strong>Invoice:</strong> {{ invoice.invoice_number }}<br>
+<strong>Customer:</strong> {{ invoice.sales_order.customer.name }}<br>
+<strong>Invoice Total:</strong> Rs. {{ invoice.total_amount }}<br>
+<strong>Outstanding:</strong> <span style="color:#dc2626;font-weight:bold">Rs. {{ outstanding }}</span>
+</div>
+<form method="post">
+{% csrf_token %}
+<div class="form-group"><label>Amount (Rs.)</label><input type="number" name="amount" step="0.01" min="0.01" max="{{ outstanding }}" required></div>
+<div class="form-group"><label>Payment Method</label>
+<select name="payment_method">
+<option value="Cash">Cash</option>
+<option value="Bank Transfer">Bank Transfer</option>
+<option value="Cheque">Cheque</option>
+<option value="UPI">UPI</option>
+</select></div>
+<div class="form-group"><label>Reference (optional)</label><input type="text" name="reference"></div>
+<div class="form-actions">
+<button type="submit" class="btn btn-success">Record Payment</button>
+<a href="{% url 'payment_list' %}" class="btn btn-secondary">Cancel</a>
+</div>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customers{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="{% url 'customer_add' %}" class="btn btn-primary">+ Add Customer</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>Name</th><th>Type</th><th>State</th><th>GSTIN</th><th>Address</th></tr></thead>
+<tbody>
+{% for c in customers %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ c.name }}</td>
+<td><span class="badge badge-blue">{{ c.customer_type }}</span></td>
+<td>{{ c.state }}</td>
+<td>{{ c.gstin|default:"-" }}</td>
+<td>{{ c.address|default:"-" }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" style="text-align:center;color:#888;padding:30px">No customers found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

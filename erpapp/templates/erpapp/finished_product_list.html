@@ -1,0 +1,26 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Finished Products{% endblock %}
+{% block page_title %}Finished Products{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="{% url 'finished_product_add' %}" class="btn btn-primary">+ Add Finished Product</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>Name</th><th>Unit</th><th>Current Stock</th><th>Status</th></tr></thead>
+<tbody>
+{% for p in products %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ p.name }}</td>
+<td>{{ p.unit }}</td>
+<td>{{ p.current_stock }}</td>
+<td>{% if p.current_stock == 0 %}<span class="badge badge-red">Out of Stock</span>{% elif p.current_stock < 10 %}<span class="badge badge-yellow">Low Stock</span>{% else %}<span class="badge badge-green">In Stock</span>{% endif %}</td>
+</tr>
+{% empty %}
+<tr><td colspan="5" style="text-align:center;color:#888;padding:30px">No finished products found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

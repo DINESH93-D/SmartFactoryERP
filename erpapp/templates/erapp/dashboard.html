@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFactory ERP | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #172554;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 13px;
+            margin: 7px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: #1e40af;
+        }
+
+        .main {
+            flex: 1;
+            padding: 32px;
+            min-width: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 7px;
+        }
+
+        .user {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            margin-top: 15px;
+        }
+
+        .blue { border-left: 5px solid #2563eb; }
+        .green { border-left: 5px solid #16a34a; }
+        .orange { border-left: 5px solid #ea580c; }
+        .purple { border-left: 5px solid #9333ea; }
+        .red { border-left: 5px solid #dc2626; }
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section h2 {
+            margin-bottom: 18px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .quick-links a {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #e2e8f0;
+        }
+
+        .quick-links a:hover {
+            background: #eff6ff;
+        }
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .cards, .quick-links {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Smart<span>Factory</span></div>
+
+        <a href="/">Dashboard</a>
+        <a href="/admin/erpapp/rawmaterial/">Raw Materials</a>
+        <a href="/admin/erpapp/finishedproduct/">Finished Products</a>
+        <a href="/admin/erpapp/purchase/">Purchases</a>
+        <a href="/admin/erpapp/productionrun/">Production</a>
+        <a href="/admin/erpapp/salesorder/">Sales Orders</a>
+        <a href="/admin/erpapp/invoice/">Invoices</a>
+        <a href="/admin/erpapp/payment/">Payments</a>
+        <a href="/admin/">Admin Panel</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>SmartFactory ERP Management System</p>
+            </div>
+
+            <div class="user">
+                {{ request.user.username }}
+            </div>
+        </div>
+
+        <div class="cards">
+
+            <div class="card blue">
+                <p>Total Raw Materials</p>
+                <h2>{{ raw_material_count }}</h2>
+            </div>
+
+            <div class="card green">
+                <p>Finished Products</p>
+                <h2>{{ finished_product_count }}</h2>
+            </div>
+
+            <div class="card orange">
+                <p>Total Stock Items</p>
+                <h2>{{ total_stock_items }}</h2>
+            </div>
+
+            <div class="card purple">
+                <p>Total Sales Orders</p>
+                <h2>{{ sales_order_count }}</h2>
+            </div>
+
+            <div class="card red">
+                <p>Pending Orders</p>
+                <h2>{{ pending_orders }}</h2>
+            </div>
+
+            <div class="card blue">
+                <p>Outstanding Payments</p>
+                <h2>₹{{ total_outstanding }}</h2>
+            </div>
+
+        </div>
+
+        <section class="section">
+            <h2>Quick Reports</h2>
+
+            <div class="quick-links">
+                <a href="/reports/raw-materials/">Raw Material Stock Report →</a>
+                <a href="/reports/finished-goods/">Finished Goods Report →</a>
+                <a href="/reports/sales-register/">Sales Register →</a>
+                <a href="/reports/payments/">Payment & Outstanding Report →</a>
+            </div>
+        </section>
+
+    </main>
+</div>
+</body>
+</html>

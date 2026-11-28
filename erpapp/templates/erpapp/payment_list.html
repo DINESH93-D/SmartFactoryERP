@@ -1,0 +1,25 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Payments{% endblock %}
+{% block page_title %}Payments{% endblock %}
+{% block content %}
+<div class="card">
+<table>
+<thead><tr><th>Invoice No</th><th>Customer</th><th>Invoice Total</th><th>Total Paid</th><th>Outstanding</th><th>Status</th><th>Action</th></tr></thead>
+<tbody>
+{% for d in data %}
+<tr>
+<td>{{ d.invoice.invoice_number }}</td>
+<td>{{ d.invoice.sales_order.customer.name }}</td>
+<td>Rs. {{ d.invoice.total_amount }}</td>
+<td>Rs. {{ d.total_paid }}</td>
+<td>Rs. {{ d.outstanding }}</td>
+<td>{% if d.outstanding == 0 %}<span class="badge badge-green">Paid</span>{% else %}<span class="badge badge-red">Unpaid</span>{% endif %}</td>
+<td>{% if d.outstanding > 0 %}<a href="{% url 'payment_add' d.invoice.id %}" class="btn btn-success btn-sm">Record Payment</a>{% else %}-{% endif %}</td>
+</tr>
+{% empty %}
+<tr><td colspan="7" style="text-align:center;color:#888;padding:30px">No invoices found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

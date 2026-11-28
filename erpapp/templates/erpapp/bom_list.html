@@ -1,0 +1,34 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Bill of Materials{% endblock %}
+{% block page_title %}Bill of Materials{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="/admin/erpapp/billofmaterial/add/" class="btn btn-primary">+ Add BOM (Admin)</a>
+</div>
+{% for bom in boms %}
+<div class="card" style="margin-bottom:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<h2 style="font-size:18px">{{ bom.product.name }}</h2>
+<span class="badge badge-blue">Batch Output: {{ bom.batch_output }}</span>
+</div>
+<table>
+<thead><tr><th>Raw Material</th><th>Unit</th><th>Qty Required per Batch</th></tr></thead>
+<tbody>
+{% for item in bom.items.all %}
+<tr>
+<td>{{ item.raw_material.name }}</td>
+<td>{{ item.raw_material.unit }}</td>
+<td>{{ item.quantity_required }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="3" style="text-align:center;color:#888;padding:20px">No items in this BOM.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% empty %}
+<div class="card" style="text-align:center;color:#888;padding:40px">
+No Bill of Materials found. Add one via Admin Panel.
+</div>
+{% endfor %}
+{% endblock %}

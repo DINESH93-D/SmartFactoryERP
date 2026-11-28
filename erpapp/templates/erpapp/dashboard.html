@@ -1,0 +1,23 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Dashboard | SmartFactory ERP{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px">
+<div class="card" style="border-left:5px solid #2563eb"><p style="color:#64748b;font-size:14px">Total Raw Materials</p><h2 style="font-size:32px;margin-top:10px">{{ raw_material_count }}</h2></div>
+<div class="card" style="border-left:5px solid #16a34a"><p style="color:#64748b;font-size:14px">Finished Products</p><h2 style="font-size:32px;margin-top:10px">{{ finished_product_count }}</h2></div>
+<div class="card" style="border-left:5px solid #ea580c"><p style="color:#64748b;font-size:14px">Total Stock Items</p><h2 style="font-size:32px;margin-top:10px">{{ total_stock_items }}</h2></div>
+<div class="card" style="border-left:5px solid #9333ea"><p style="color:#64748b;font-size:14px">Total Sales Orders</p><h2 style="font-size:32px;margin-top:10px">{{ sales_order_count }}</h2></div>
+<div class="card" style="border-left:5px solid #dc2626"><p style="color:#64748b;font-size:14px">Pending Orders</p><h2 style="font-size:32px;margin-top:10px">{{ pending_orders }}</h2></div>
+<div class="card" style="border-left:5px solid #0891b2"><p style="color:#64748b;font-size:14px">Outstanding Payments</p><h2 style="font-size:32px;margin-top:10px">Rs. {{ total_outstanding }}</h2></div>
+</div>
+<div class="card">
+<h2 style="margin-bottom:18px">Quick Reports</h2>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px">
+<a href="{% url 'raw_material_stock_csv' %}" class="btn btn-secondary">Raw Material Stock &rarr;</a>
+<a href="{% url 'finished_goods_stock_csv' %}" class="btn btn-secondary">Finished Goods Stock &rarr;</a>
+<a href="{% url 'sales_register_csv' %}" class="btn btn-secondary">Sales Register &rarr;</a>
+<a href="{% url 'payment_outstanding_csv' %}" class="btn btn-secondary">Payment Outstanding &rarr;</a>
+<a href="{% url 'production_variance_report' %}" class="btn btn-primary">Production Variance &rarr;</a>
+</div>
+</div>
+{% endblock %}

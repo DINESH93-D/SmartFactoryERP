@@ -1,0 +1,58 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Production Variance Report{% endblock %}
+{% block page_title %}Production Variance Report{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<p style="color:#64748b;font-size:14px">Compares planned vs actual raw material usage. Positive variance = over usage (bad). Negative = under usage (good).</p>
+</div>
+{% if report_data %}
+{% for entry in report_data %}
+<div class="card" style="margin-bottom:24px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+<h2 style="font-size:18px">{{ entry.product }} — Run #{{ entry.run.id }}</h2>
+<span style="color:#64748b;font-size:13px">Date: {{ entry.run.production_date }}</span>
+</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:16px;padding:14px;background:#f8fafc;border-radius:8px">
+<div style="font-size:13px">Planned Output: <strong>{{ entry.planned_output }}</strong></div>
+<div style="font-size:13px">Actual Output: <strong>{{ entry.actual_output }}</strong></div>
+<div style="font-size:13px">Output Variance:
+{% if entry.output_variance > 0 %}<span class="badge badge-green">+{{ entry.output_variance }} above plan</span>
+{% elif entry.output_variance < 0 %}<span class="badge badge-red">{{ entry.output_variance }} below plan</span>
+{% else %}<span class="badge badge-grey">On target</span>{% endif %}
+</div>
+<div style="font-size:13px">Status:
+{% if entry.run.is_completed %}<span class="badge badge-green">Complete</span>
+{% else %}<span class="badge badge-yellow">In Progress</span>{% endif %}
+</div>
+</div>
+{% if entry.material_variances %}
+<table>
+<thead><tr><th>Raw Material</th><th>Unit</th><th>Expected</th><th>Actual</th><th>Variance</th><th>Status</th></tr></thead>
+<tbody>
+{% for mv in entry.material_variances %}
+<tr>
+<td>{{ mv.material.name }}</td>
+<td>{{ mv.material.unit }}</td>
+<td>{{ mv.expected|floatformat:2 }}</td>
+<td>{{ mv.actual|floatformat:2 }}</td>
+<td>{% if mv.variance > 0 %}<span style="color:#dc2626;font-weight:bold">+{{ mv.variance|floatformat:2 }}</span>
+{% elif mv.variance < 0 %}<span style="color:#16a34a;font-weight:bold">{{ mv.variance|floatformat:2 }}</span>
+{% else %}0.00{% endif %}</td>
+<td>{% if mv.variance > 0 %}<span class="badge badge-red">Over</span>
+{% elif mv.variance < 0 %}<span class="badge badge-green">Under</span>
+{% else %}<span class="badge badge-grey">Exact</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="color:#888;font-size:13px;padding:10px">No material consumption recorded for this run.</p>
+{% endif %}
+</div>
+{% endfor %}
+{% else %}
+<div class="card" style="text-align:center;color:#888;padding:60px">
+No production runs found.<br><small>Add production runs to see variance data here.</small>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Purchases{% endblock %}
+{% block page_title %}Purchases{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="{% url 'purchase_add' %}" class="btn btn-primary">+ Record Purchase</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>Raw Material</th><th>Quantity</th><th>Unit Price</th><th>Total Value</th><th>Date</th></tr></thead>
+<tbody>
+{% for p in purchases %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ p.raw_material.name }}</td>
+<td>{{ p.quantity }} {{ p.raw_material.unit }}</td>
+<td>Rs. {{ p.unit_price }}</td>
+<td>Rs. {{ p.quantity|floatformat:2 }}</td>
+<td>{{ p.purchase_date }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" style="text-align:center;color:#888;padding:30px">No purchases recorded yet.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block page_title %}Invoices{% endblock %}
+{% block content %}
+<div class="card">
+<table>
+<thead><tr><th>Invoice No</th><th>Date</th><th>Customer</th><th>Product</th><th>Taxable</th><th>CGST</th><th>SGST</th><th>IGST</th><th>Total</th><th>Actions</th></tr></thead>
+<tbody>
+{% for inv in invoices %}
+<tr>
+<td>{{ inv.invoice_number }}</td>
+<td>{{ inv.invoice_date }}</td>
+<td>{{ inv.sales_order.customer.name }}</td>
+<td>{{ inv.sales_order.product.name }}</td>
+<td>Rs. {{ inv.taxable_amount }}</td>
+<td>Rs. {{ inv.cgst }}</td>
+<td>Rs. {{ inv.sgst }}</td>
+<td>Rs. {{ inv.igst }}</td>
+<td><strong>Rs. {{ inv.total_amount }}</strong></td>
+<td style="display:flex;gap:6px">
+<a href="{% url 'invoice_pdf' inv.id %}" class="btn btn-primary btn-sm">PDF</a>
+<a href="{% url 'payment_add' inv.id %}" class="btn btn-success btn-sm">Pay</a>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="10" style="text-align:center;color:#888;padding:30px">No invoices found. Approve a sales order and create an invoice.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

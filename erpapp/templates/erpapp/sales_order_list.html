@@ -1,0 +1,42 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Sales Orders{% endblock %}
+{% block page_title %}Sales Orders{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="{% url 'sales_order_add' %}" class="btn btn-primary">+ New Sales Order</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>Customer</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+{% for o in orders %}
+<tr>
+<td>{{ o.id }}</td>
+<td>{{ o.customer.name }}</td>
+<td>{{ o.product.name }}</td>
+<td>{{ o.quantity }}</td>
+<td>Rs. {{ o.unit_price }}</td>
+<td>Rs. {{ o.quantity|floatformat:0 }}</td>
+<td>{{ o.order_date }}</td>
+<td>{% if o.status == "Approved" %}<span class="badge badge-green">Approved</span>{% elif o.status == "Rejected" %}<span class="badge badge-red">Rejected</span>{% else %}<span class="badge badge-yellow">Pending</span>{% endif %}</td>
+<td style="display:flex;gap:6px;flex-wrap:wrap">
+{% if o.status == "Pending" %}
+<a href="{% url 'sales_order_approve' o.id %}" class="btn btn-success btn-sm">Approve</a>
+<a href="{% url 'sales_order_reject' o.id %}" class="btn btn-danger btn-sm">Reject</a>
+{% endif %}
+{% if o.status == "Approved" %}
+{% if not o.invoice %}
+<a href="{% url 'invoice_create' o.id %}" class="btn btn-primary btn-sm">Create Invoice</a>
+{% else %}
+<span class="badge badge-blue">Invoiced</span>
+{% endif %}
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="9" style="text-align:center;color:#888;padding:30px">No sales orders found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

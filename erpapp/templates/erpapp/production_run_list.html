@@ -1,0 +1,27 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Production Runs{% endblock %}
+{% block page_title %}Production Runs{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="{% url 'production_run_add' %}" class="btn btn-primary">+ New Production Run</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>Product</th><th>Planned Output</th><th>Actual Output</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+{% for run in runs %}
+<tr>
+<td>{{ run.id }}</td>
+<td>{{ run.bom.product.name }}</td>
+<td>{{ run.planned_output }}</td>
+<td>{{ run.actual_output }}</td>
+<td>{{ run.production_date }}</td>
+<td>{% if run.is_completed %}<span class="badge badge-green">Completed</span>{% else %}<span class="badge badge-yellow">In Progress</span>{% endif %}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" style="text-align:center;color:#888;padding:30px">No production runs found.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+﻿{% extends "erpapp/base.html" %}
+{% block title %}Raw Materials{% endblock %}
+{% block page_title %}Raw Materials{% endblock %}
+{% block content %}
+<div style="margin-bottom:20px">
+<a href="{% url 'raw_material_add' %}" class="btn btn-primary">+ Add Raw Material</a>
+</div>
+<div class="card">
+<table>
+<thead><tr><th>#</th><th>Name</th><th>Unit</th><th>Opening Stock</th><th>Current Stock</th><th>Status</th></tr></thead>
+<tbody>
+{% for m in materials %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ m.name }}</td>
+<td>{{ m.unit }}</td>
+<td>{{ m.opening_stock }}</td>
+<td>{{ m.current_stock }}</td>
+<td>{% if m.current_stock == 0 %}<span class="badge badge-red">Out of Stock</span>{% elif m.current_stock < 10 %}<span class="badge badge-yellow">Low Stock</span>{% else %}<span class="badge badge-green">In Stock</span>{% endif %}</td>
+</tr>
+{% empty %}
+<tr><td colspan="6" style="text-align:center;color:#888;padding:30px">No raw materials found. Add one above.</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
